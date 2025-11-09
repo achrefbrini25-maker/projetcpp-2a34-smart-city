@@ -35,14 +35,14 @@ private slots:
     void on_pushButton_6_clicked();
 
     // === SLOTS POUR LES ÉQUIPEMENTS ===
-    void on_pushButton_13_clicked();
-    void on_pushButton_15_clicked();
-    void on_pushButton_4_clicked();
-    void on_pushButton_12_clicked();
-    void on_pushButton_14_clicked();
-    void on_pushButton_16_clicked();
-    void on_comboBox_currentIndexChanged(int index);
-    void on_tableView_clicked(const QModelIndex &index);
+    void on_pushButton_13_clicked();   // Ajouter équipement
+    void on_pushButton_15_clicked();   // Modifier équipement
+    void on_pushButton_4_clicked();    // Supprimer équipement
+    void on_pushButton_12_clicked();   // Rafraîchir liste équipements
+    void on_pushButton_14_clicked();   // Vider champs ajout équipement
+    void on_pushButton_16_clicked();   // Vider champs modification équipement
+    void on_comboBox_currentIndexChanged(int index);  // Tri équipements
+    void on_tableView_clicked(const QModelIndex &index);  // Sélection équipement
 
 private:
     Ui::MainWindow *ui;

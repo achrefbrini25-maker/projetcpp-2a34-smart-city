@@ -31,6 +31,14 @@ MainWindow::MainWindow(QWidget *parent) :
         << "Type:" << structQuery.value(1).toString();
     }
 
+    // Vérifier la structure de la table EQUIPEMENT
+    qDebug() << "=== Structure de la table EQUIPEMENT ===";
+    QSqlQuery structQuery2("SELECT column_name, data_type FROM user_tab_columns WHERE table_name = 'EQUIPEMENT'");
+    while (structQuery2.next()) {
+        qDebug() << "Colonne:" << structQuery2.value(0).toString()
+        << "Type:" << structQuery2.value(1).toString();
+    }
+
     // Charger les données initiales
     chargerEmployes();
     chargerEquipements();
@@ -47,6 +55,8 @@ MainWindow::MainWindow(QWidget *parent) :
     ui->comboBox->addItem("Nom (Z-A)");
     ui->comboBox->addItem("Consommation (Croissant)");
     ui->comboBox->addItem("Consommation (Décroissant)");
+    ui->comboBox->addItem("Date (Récent)");
+    ui->comboBox->addItem("Date (Ancien)");
 }
 
 MainWindow::~MainWindow()
@@ -149,26 +159,14 @@ void MainWindow::on_ajouter_clicked()
     QString poste = ui->lineEdit_poste->text();
     QString salaire = ui->lineEdit_salaire->text();
 
-    qDebug() << "Valeurs récupérées:";
-    qDebug() << "  CIN:" << cin;
-    qDebug() << "  NOM:" << nom;
-    qDebug() << "  PRENOM:" << prenom;
-    qDebug() << "  EMAIL:" << email;
-    qDebug() << "  MOTDEPASS:" << motdepasse;
-    qDebug() << "  TELEPHONE:" << telephone;
-    qDebug() << "  POSTE:" << poste;
-    qDebug() << "  SALAIRE:" << salaire;
-
     // Vérifier que tous les champs sont remplis
     if (cin.isEmpty() || nom.isEmpty() || prenom.isEmpty() || email.isEmpty() ||
         motdepasse.isEmpty() || telephone.isEmpty() || poste.isEmpty() || salaire.isEmpty()) {
         QMessageBox::warning(this, "Erreur", "Tous les champs sont obligatoires!");
-        qDebug() << "ERREUR: Champs vides détectés";
         return;
     }
 
     if (!validerEmploye(cin, nom, prenom, email, telephone, salaire)) {
-        qDebug() << "ERREUR: Validation échouée";
         return;
     }
 
@@ -178,10 +176,8 @@ void MainWindow::on_ajouter_clicked()
     checkQuery.bindValue(":cin", cin.toInt());
     if (checkQuery.exec() && checkQuery.next()) {
         int count = checkQuery.value(0).toInt();
-        qDebug() << "Nombre d'employés avec ce CIN:" << count;
         if (count > 0) {
-            QMessageBox::warning(this, "Erreur", "Un employé avec ce CIN existe déjà!");
-            qDebug() << "ERREUR: CIN déjà existant";
+            QMessageBox::warning(this, "Erreur", "Un employé avec ce CIN existe déjà !");
             return;
         }
     }
@@ -189,28 +185,13 @@ void MainWindow::on_ajouter_clicked()
     employee nouvelEmploye(cin.toInt(), nom, prenom, email, motdepasse,
                            telephone.toInt(), poste, salaire.toFloat());
 
-    qDebug() << "Tentative d'ajout de l'employé...";
     if (nouvelEmploye.ajouter()) {
-        qDebug() << "Ajout réussi!";
         chargerEmployes();
         viderChampsEmploye();
         QMessageBox::information(this, "Succès", "Employé ajouté avec succès!");
     } else {
-        qDebug() << "ÉCHEC de l'ajout!";
-        // Afficher l'erreur SQL détaillée
-        QSqlQuery errorQuery;
-        errorQuery.exec("SELECT * FROM EMPLOYE WHERE ROWNUM = 1");
-        QSqlError error = errorQuery.lastError();
-
-        QString errorMsg = "Erreur lors de l'ajout de l'employé!\n\n";
-        errorMsg += "Détails techniques:\n";
-        errorMsg += "Type: " + QString::number(error.type()) + "\n";
-        errorMsg += "Message: " + error.text();
-
-        QMessageBox::critical(this, "Erreur", errorMsg);
+        QMessageBox::critical(this, "Erreur", "Erreur lors de l'ajout de l'employé!");
     }
-
-    qDebug() << "=== FIN AJOUT EMPLOYÉ ===";
 }
 
 void MainWindow::on_modifier_clicked()
@@ -366,34 +347,32 @@ void MainWindow::on_pushButton_6_clicked()
 
 void MainWindow::chargerEquipements()
 {
+    qDebug() << "Chargement des équipements...";
     QSqlQueryModel *model = Equipement::afficher();
     if (model) {
         ui->tableView->setModel(model);
         ui->tableView->resizeColumnsToContents();
+        qDebug() << "Équipements chargés:" << model->rowCount() << "lignes";
     }
 }
 
 bool MainWindow::validerEquipement(const QString& id, const QString& nom, const QString& type,
                                    const QString& zone, const QString& etat, const QString& consommation)
 {
-    // Validation ID
-    bool ok;
-    int idVal = id.toInt(&ok);
-    if (!ok || idVal <= 0) {
-        QMessageBox::warning(this, "Erreur", "L'ID doit être un nombre positif!");
+    if (id.isEmpty()) {
+        QMessageBox::warning(this, "Erreur", "L'ID est obligatoire!");
         return false;
     }
 
-    // Validation nom
     if (nom.isEmpty()) {
         QMessageBox::warning(this, "Erreur", "Le nom est obligatoire!");
         return false;
     }
 
-    // Validation consommation
+    bool ok;
     double conso = consommation.toDouble(&ok);
     if (!ok || conso < 0) {
-        QMessageBox::warning(this, "Erreur", "La consommation doit être un nombre positif!");
+        QMessageBox::warning(this, "Erreur", "La consommation doit être un nombre positif ou nul!");
         return false;
     }
 
@@ -421,60 +400,164 @@ void MainWindow::viderChampsModificationEquipement()
     ui->lineEdit_39->clear();
 }
 
-// SLOTS ÉQUIPEMENTS
+// SLOTS ÉQUIPEMENTS - CORRECTION PRINCIPALE ICI
 void MainWindow::on_pushButton_13_clicked()
 {
-    QString id = ui->lineEdit_30->text();
-    QString nom = ui->lineEdit_31->text();
-    QString type = ui->lineEdit_32->text();
-    QString zone = ui->lineEdit_33->text();
-    QString etat = ui->lineEdit_34->text();
-    QString consommation = ui->lineEdit_36->text();
+    qDebug() << "=== DÉBUT AJOUT ÉQUIPEMENT ===";
 
-    if (!validerEquipement(id, nom, type, zone, etat, consommation)) {
+    QString id = ui->lineEdit_30->text().trimmed();
+    QString nom = ui->lineEdit_31->text().trimmed();
+    QString consommation = ui->lineEdit_36->text().trimmed();
+    QString idEmp = ui->lineEdit_32->text().trimmed(); // ID employé
+    QString type = ui->lineEdit_33->text().trimmed();
+    QString zone = ui->lineEdit_34->text().trimmed();
+    QString etat = ui->lineEdit_35->text().trimmed();
+    QDate dateEQ = QDate::currentDate();
+
+    if (id.isEmpty() || nom.isEmpty() || consommation.isEmpty()) {
+        QMessageBox::warning(this, "Erreur", "Les champs ID, Nom et Consommation sont obligatoires!");
         return;
     }
 
-    Equipement nouvelEquipement(id.toInt(), nom, "", "", "", QDate::currentDate(), consommation.toDouble());
+    // CORRECTION: Vérification améliorée de l'ID employé
+    if (!idEmp.isEmpty()) {
+        // Vérifier que l'ID employé est numérique
+        bool ok;
+        int idEmpInt = idEmp.toInt(&ok);
+        if (!ok) {
+            // Afficher les IDs disponibles
+            QSqlQuery availableEmps("SELECT ID_EMP FROM EMPLOYE ORDER BY ID_EMP");
+            QStringList availableIds;
+            while (availableEmps.next()) {
+                availableIds << availableEmps.value(0).toString();
+            }
+
+            QMessageBox::warning(this, "Erreur",
+                                 QString("L'ID Employé doit être un nombre!\n\nIDs disponibles: %1")
+                                     .arg(availableIds.join(", ")));
+            return;
+        }
+
+        // Vérifier que l'ID employé existe dans la base
+        QSqlQuery checkEmpQuery;
+        checkEmpQuery.prepare("SELECT COUNT(*) FROM EMPLOYE WHERE ID_EMP = :idEmp");
+        checkEmpQuery.bindValue(":idEmp", idEmp);
+
+        if (checkEmpQuery.exec() && checkEmpQuery.next()) {
+            int empCount = checkEmpQuery.value(0).toInt();
+            if (empCount == 0) {
+                // Afficher les IDs disponibles
+                QSqlQuery availableEmps("SELECT ID_EMP FROM EMPLOYE ORDER BY ID_EMP");
+                QStringList availableIds;
+                while (availableEmps.next()) {
+                    availableIds << availableEmps.value(0).toString();
+                }
+
+                QMessageBox::warning(this, "Erreur",
+                                     QString("L'ID Employé '%1' n'existe pas!\n\nIDs disponibles: %2")
+                                         .arg(idEmp)
+                                         .arg(availableIds.join(", ")));
+                return;
+            }
+        } else {
+            QMessageBox::critical(this, "Erreur", "Erreur lors de la vérification de l'ID employé!");
+            return;
+        }
+    }
+
+    // Si l'ID employé est vide, on le laisse comme NULL
+    if (idEmp.isEmpty()) {
+        idEmp = ""; // Laisser vide pour que la base de données gère le NULL
+    }
+
+    Equipement nouvelEquipement(id, nom, type, zone, etat, dateEQ, consommation);
+    nouvelEquipement.setIdEmp(idEmp);
 
     if (nouvelEquipement.ajouter()) {
         chargerEquipements();
         viderChampsEquipement();
-        QMessageBox::information(this, "Succès", "Équipement ajouté avec succès!");
+        QMessageBox::information(this, "Succès", QString("Équipement ajouté!\n\nID: %1\nNom: %2").arg(id).arg(nom));
     } else {
-        QMessageBox::critical(this, "Erreur",
-                              "Erreur lors de l'ajout de l'équipement!\n"
-                              "Vérifiez que:\n"
-                              "- L'ID n'existe pas déjà\n"
-                              "- Tous les champs obligatoires sont remplis");
+        QMessageBox::critical(this, "Erreur", "Erreur lors de l'ajout de l'équipement!\nVérifiez les données saisies.");
     }
 }
 
 void MainWindow::on_pushButton_15_clicked()
 {
-    QString id = ui->lineEdit_37->text();
-    QString nom = ui->lineEdit_42->text();
-    QString type = ui->lineEdit_40->text();
-    QString zone = ui->lineEdit_38->text();
-    QString etat = ui->lineEdit_41->text();
-    QString consommation = ui->lineEdit_39->text();
+    QString id = ui->lineEdit_37->text().trimmed();
+    QString nom = ui->lineEdit_42->text().trimmed();
+    QString consommation = ui->lineEdit_39->text().trimmed();
+    QString idEmp = ui->lineEdit_38->text().trimmed();
+    QString type = ui->lineEdit_40->text().trimmed();
+    QString zone = ui->lineEdit_41->text().trimmed();
+    QString etat = "";
+    QDate dateEQ = QDate::currentDate();
 
     if (id.isEmpty()) {
         QMessageBox::warning(this, "Erreur", "Veuillez sélectionner un équipement à modifier!");
         return;
     }
 
-    if (!validerEquipement(id, nom, type, zone, etat, consommation)) {
+    if (nom.isEmpty() || consommation.isEmpty()) {
+        QMessageBox::warning(this, "Erreur", "Le nom et la consommation sont obligatoires!");
         return;
     }
 
-    Equipement equipement(id.toInt(), nom, "", "", "", QDate::currentDate(), consommation.toDouble());
+    // CORRECTION: Vérification de l'ID employé pour la modification
+    if (!idEmp.isEmpty()) {
+        bool ok;
+        int idEmpInt = idEmp.toInt(&ok);
+        if (!ok) {
+            QSqlQuery availableEmps("SELECT ID_EMP FROM EMPLOYE ORDER BY ID_EMP");
+            QStringList availableIds;
+            while (availableEmps.next()) {
+                availableIds << availableEmps.value(0).toString();
+            }
+
+            QMessageBox::warning(this, "Erreur",
+                                 QString("L'ID Employé doit être un nombre!\n\nIDs disponibles: %1")
+                                     .arg(availableIds.join(", ")));
+            return;
+        }
+
+        QSqlQuery checkEmpQuery;
+        checkEmpQuery.prepare("SELECT COUNT(*) FROM EMPLOYE WHERE ID_EMP = :idEmp");
+        checkEmpQuery.bindValue(":idEmp", idEmp);
+
+        if (checkEmpQuery.exec() && checkEmpQuery.next()) {
+            int empCount = checkEmpQuery.value(0).toInt();
+            if (empCount == 0) {
+                QSqlQuery availableEmps("SELECT ID_EMP FROM EMPLOYE ORDER BY ID_EMP");
+                QStringList availableIds;
+                while (availableEmps.next()) {
+                    availableIds << availableEmps.value(0).toString();
+                }
+
+                QMessageBox::warning(this, "Erreur",
+                                     QString("L'ID Employé '%1' n'existe pas!\n\nIDs disponibles: %2")
+                                         .arg(idEmp)
+                                         .arg(availableIds.join(", ")));
+                return;
+            }
+        }
+    }
+
+    bool ok;
+    double conso = consommation.toDouble(&ok);
+    if (!ok || conso < 0) {
+        QMessageBox::warning(this, "Erreur", "La consommation doit être un nombre positif ou nul!");
+        return;
+    }
+
+    Equipement equipement(id, nom, type, zone, etat, dateEQ, consommation);
+    equipement.setIdEmp(idEmp.isEmpty() ? "" : idEmp);
+
     if (equipement.modifier()) {
         chargerEquipements();
         viderChampsModificationEquipement();
         QMessageBox::information(this, "Succès", "Équipement modifié avec succès!");
     } else {
-        QMessageBox::critical(this, "Erreur", "Erreur lors de la modification de l'équipement!");
+        QMessageBox::critical(this, "Erreur", "Erreur lors de la modification!");
     }
 }
 
@@ -487,17 +570,20 @@ void MainWindow::on_pushButton_4_clicked()
     }
 
     int row = selection.at(0).row();
-    int id = ui->tableView->model()->index(row, 0).data().toInt();
+    QString id = ui->tableView->model()->index(row, 0).data().toString();
+    QString nom = ui->tableView->model()->index(row, 1).data().toString();
 
     QMessageBox::StandardButton reply;
     reply = QMessageBox::question(this, "Confirmation",
-                                  "Êtes-vous sûr de vouloir supprimer cet équipement?",
+                                  QString("Supprimer cet équipement?\n\nID: %1\nNom: %2").arg(id).arg(nom),
                                   QMessageBox::Yes | QMessageBox::No);
 
     if (reply == QMessageBox::Yes) {
         if (Equipement::supprimer(id)) {
             chargerEquipements();
-            QMessageBox::information(this, "Succès", "Équipement supprimé avec succès!");
+            viderChampsEquipement();
+            viderChampsModificationEquipement();
+            QMessageBox::information(this, "Succès", "Équipement supprimé!");
         } else {
             QMessageBox::critical(this, "Erreur", "Erreur lors de la suppression!");
         }
@@ -507,6 +593,7 @@ void MainWindow::on_pushButton_4_clicked()
 void MainWindow::on_pushButton_12_clicked()
 {
     chargerEquipements();
+    ui->comboBox->setCurrentIndex(0);
 }
 
 void MainWindow::on_pushButton_14_clicked()
@@ -521,7 +608,10 @@ void MainWindow::on_pushButton_16_clicked()
 
 void MainWindow::on_comboBox_currentIndexChanged(int index)
 {
-    if (index == 0) return;
+    if (index == 0) {
+        chargerEquipements();
+        return;
+    }
 
     QSqlQueryModel *model = nullptr;
     switch (index) {
@@ -529,6 +619,8 @@ void MainWindow::on_comboBox_currentIndexChanged(int index)
     case 2: model = Equipement::trierParNom(false); break;
     case 3: model = Equipement::trierParConsommation(true); break;
     case 4: model = Equipement::trierParConsommation(false); break;
+    case 5: model = Equipement::trierParDate(false); break;
+    case 6: model = Equipement::trierParDate(true); break;
     default: model = Equipement::afficher(); break;
     }
 
@@ -543,12 +635,28 @@ void MainWindow::on_tableView_clicked(const QModelIndex &index)
     if (!index.isValid()) return;
 
     int row = index.row();
-    ui->lineEdit_30->setText(ui->tableView->model()->index(row, 0).data().toString());
-    ui->lineEdit_31->setText(ui->tableView->model()->index(row, 1).data().toString());
-    ui->lineEdit_36->setText(ui->tableView->model()->index(row, 2).data().toString());
+    QString id = ui->tableView->model()->index(row, 0).data().toString();
+    QString nom = ui->tableView->model()->index(row, 1).data().toString();
+    QString consommation = ui->tableView->model()->index(row, 2).data().toString();
+    QString idEmp = ui->tableView->model()->index(row, 3).data().toString();
+    QString type = ui->tableView->model()->index(row, 4).data().toString();
+    QString zone = ui->tableView->model()->index(row, 5).data().toString();
+    QString etat = ui->tableView->model()->index(row, 6).data().toString();
 
-    // Remplir aussi les champs de modification
-    ui->lineEdit_37->setText(ui->tableView->model()->index(row, 0).data().toString());
-    ui->lineEdit_42->setText(ui->tableView->model()->index(row, 1).data().toString());
-    ui->lineEdit_39->setText(ui->tableView->model()->index(row, 2).data().toString());
+    // Remplir champs ajout
+    ui->lineEdit_30->setText(id);
+    ui->lineEdit_31->setText(nom);
+    ui->lineEdit_36->setText(consommation);
+    ui->lineEdit_32->setText(idEmp);
+    ui->lineEdit_33->setText(type);
+    ui->lineEdit_34->setText(zone);
+    ui->lineEdit_35->setText(etat);
+
+    // Remplir champs modification
+    ui->lineEdit_37->setText(id);
+    ui->lineEdit_42->setText(nom);
+    ui->lineEdit_39->setText(consommation);
+    ui->lineEdit_38->setText(idEmp);
+    ui->lineEdit_40->setText(type);
+    ui->lineEdit_41->setText(zone);
 }

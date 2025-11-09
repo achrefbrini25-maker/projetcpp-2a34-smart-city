@@ -561,7 +561,7 @@ QHeaderView::section {
      <widget class="QPushButton" name="pushButton_5">
       <property name="geometry">
        <rect>
-        <x>1010</x>
+        <x>1000</x>
         <y>270</y>
         <width>101</width>
         <height>51</height>
@@ -1431,14 +1431,14 @@ QHeaderView::section {
        <widget class="QLabel" name="label_40">
         <property name="geometry">
          <rect>
-          <x>20</x>
+          <x>2</x>
           <y>230</y>
-          <width>63</width>
+          <width>101</width>
           <height>20</height>
          </rect>
         </property>
         <property name="text">
-         <string>N Tel</string>
+         <string>consommation</string>
         </property>
        </widget>
        <widget class="QLineEdit" name="lineEdit_39">
@@ -1461,7 +1461,7 @@ QHeaderView::section {
          </rect>
         </property>
         <property name="text">
-         <string>Email</string>
+         <string>Zone</string>
         </property>
        </widget>
        <widget class="QLineEdit" name="lineEdit_40">
@@ -1504,7 +1504,7 @@ QHeaderView::section {
          </rect>
         </property>
         <property name="text">
-         <string>Mot de passe</string>
+         <string>Etat</string>
         </property>
        </widget>
        <widget class="QPushButton" name="pushButton_15">
@@ -1543,7 +1543,7 @@ QHeaderView::section {
          </rect>
         </property>
         <property name="text">
-         <string>Prénom</string>
+         <string>Type</string>
         </property>
        </widget>
        <widget class="QPushButton" name="pushButton_16">

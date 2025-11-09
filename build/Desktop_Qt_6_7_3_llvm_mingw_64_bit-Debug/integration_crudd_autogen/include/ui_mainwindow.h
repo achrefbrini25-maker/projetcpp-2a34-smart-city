@@ -670,7 +670,7 @@ public:
         refresh_2->setGeometry(QRect(350, 20, 151, 29));
         pushButton_5 = new QPushButton(tab);
         pushButton_5->setObjectName("pushButton_5");
-        pushButton_5->setGeometry(QRect(1010, 270, 101, 51));
+        pushButton_5->setGeometry(QRect(1000, 270, 101, 51));
         pushButton_3 = new QPushButton(tab);
         pushButton_3->setObjectName("pushButton_3");
         pushButton_3->setGeometry(QRect(1000, 70, 101, 51));
@@ -902,7 +902,7 @@ public:
         lineEdit_38->setGeometry(QRect(130, 150, 131, 28));
         label_40 = new QLabel(tab_9);
         label_40->setObjectName("label_40");
-        label_40->setGeometry(QRect(20, 230, 63, 20));
+        label_40->setGeometry(QRect(2, 230, 101, 20));
         lineEdit_39 = new QLineEdit(tab_9);
         lineEdit_39->setObjectName("lineEdit_39");
         lineEdit_39->setGeometry(QRect(130, 230, 131, 28));
@@ -1012,12 +1012,12 @@ public:
         label_38->setText(QCoreApplication::translate("MainWindow", "consommation", nullptr));
         tabWidget_3->setTabText(tabWidget_3->indexOf(tab_8), QCoreApplication::translate("MainWindow", "Ajouter", nullptr));
         label_39->setText(QCoreApplication::translate("MainWindow", "Nom", nullptr));
-        label_40->setText(QCoreApplication::translate("MainWindow", "N Tel", nullptr));
-        label_41->setText(QCoreApplication::translate("MainWindow", "Email", nullptr));
-        label_42->setText(QCoreApplication::translate("MainWindow", "Mot de passe", nullptr));
+        label_40->setText(QCoreApplication::translate("MainWindow", "consommation", nullptr));
+        label_41->setText(QCoreApplication::translate("MainWindow", "Zone", nullptr));
+        label_42->setText(QCoreApplication::translate("MainWindow", "Etat", nullptr));
         pushButton_15->setText(QCoreApplication::translate("MainWindow", "Modifier", nullptr));
         label_43->setText(QCoreApplication::translate("MainWindow", "ID", nullptr));
-        label_44->setText(QCoreApplication::translate("MainWindow", "Pr\303\251nom", nullptr));
+        label_44->setText(QCoreApplication::translate("MainWindow", "Type", nullptr));
         pushButton_16->setText(QCoreApplication::translate("MainWindow", "Annuler", nullptr));
         tabWidget_3->setTabText(tabWidget_3->indexOf(tab_9), QCoreApplication::translate("MainWindow", "Modifier", nullptr));
         label_45->setText(QCoreApplication::translate("MainWindow", "Tri", nullptr));
