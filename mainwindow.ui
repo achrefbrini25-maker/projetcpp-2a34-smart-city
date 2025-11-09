@@ -1,0 +1,1614 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1519</width>
+    <height>768</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget {
+    background-color: #e6f7f5; /* light greenish background */
+    color: #003366; /* dark blue text */
+    font-size: 14px;
+}
+
+QPushButton {
+    background-color: #4CAF50; /* green button */
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+QPushButton:hover {
+    background-color: #45a049; /* darker green on hover */
+}
+
+QLineEdit, QTextEdit {
+    background-color: #ffffff;
+    border: 2px solid #3399ff; /* blue border */
+    border-radius: 4px;
+    padding: 4px;
+}
+
+QLineEdit:focus, QTextEdit:focus {
+    border: 2px solid #0066cc; /* darker blue when focused */
+}
+
+QLabel {
+    color: #004d66; /* teal text */
+    font-weight: bold;
+}
+QTabWidget::pane {
+    border: 2px solid #3399ff; /* blue border */
+    border-radius: 6px;
+    background: #e6f7f5; /* light greenish background */
+    padding: 4px;
+}
+
+QTabBar::tab {
+    background: #4CAF50; /* green tabs */
+    color: white;
+    border: 1px solid #3399ff; /* blue border */
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin-right: 2px;
+}
+
+QTabBar::tab:selected {
+    background: #3399ff; /* blue when selected */
+    color: white;
+}
+
+QTabBar::tab:hover {
+    background: #45a049; /* darker green hover */
+}
+QListView {
+    background-color: #ffffff;
+    border: 2px solid #3399ff; /* blue border */
+    border-radius: 6px;
+    padding: 4px;
+    show-decoration-selected: 1; /* highlight whole row */
+}
+
+QListView::item {
+    padding: 6px;
+    border-bottom: 1px solid #e6f7f5; /* subtle divider */
+    color: #003366; /* dark blue text */
+}
+
+QListView::item:selected {
+    background-color: #4CAF50; /* green selection */
+    color: white;
+    border: none;
+}
+
+QListView::item:hover {
+    background-color: #cceeff; /* light blue hover */
+    color: #004d66;
+}
+
+</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QTabWidget" name="tabWidget">
+    <property name="geometry">
+     <rect>
+      <x>30</x>
+      <y>0</y>
+      <width>1411</width>
+      <height>621</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;ui version=&quot;4.0&quot;&gt;
+ &lt;class&gt;MainWindow&lt;/class&gt;
+ &lt;widget class=&quot;QMainWindow&quot; name=&quot;MainWindow&quot;&gt;
+  &lt;property name=&quot;geometry&quot;&gt;
+   &lt;rect&gt;
+    &lt;x&gt;0&lt;/x&gt;
+    &lt;y&gt;0&lt;/y&gt;
+    &lt;width&gt;1400&lt;/width&gt;
+    &lt;height&gt;700&lt;/height&gt;
+   &lt;/rect&gt;
+  &lt;/property&gt;
+  &lt;property name=&quot;windowTitle&quot;&gt;
+   &lt;string&gt;Gestion Intégrée&lt;/string&gt;
+  &lt;/property&gt;
+  &lt;property name=&quot;styleSheet&quot;&gt;
+   &lt;string notr=&quot;true&quot;&gt;
+QMainWindow {
+    background-color: #f0f0f0;
+}
+
+QTabWidget::pane {
+    border: 2px solid #C2C7CB;
+    background-color: white;
+}
+
+QTabBar::tab {
+    background-color: #E1E1E1;
+    border: 1px solid #C4C4C3;
+    padding: 8px 20px;
+    margin-right: 2px;
+}
+
+QTabBar::tab:selected {
+    background-color: #4CAF50;
+    color: white;
+}
+
+QPushButton {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #45a049;
+}
+
+QPushButton:pressed {
+    background-color: #3d8b40;
+}
+
+QLineEdit, QComboBox {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: white;
+}
+
+QLineEdit:focus, QComboBox:focus {
+    border-color: #4CAF50;
+}
+
+QTableView {
+    gridline-color: #d0d0d0;
+    selection-background-color: #4CAF50;
+    alternate-background-color: #f6f6f6;
+}
+
+QHeaderView::section {
+    background-color: #4CAF50;
+    color: white;
+    padding: 6px;
+    border: 1px solid #45a049;
+}
+   &lt;/string&gt;
+  &lt;/property&gt;
+  &lt;widget class=&quot;QWidget&quot; name=&quot;centralwidget&quot;&gt;
+   &lt;layout class=&quot;QVBoxLayout&quot; name=&quot;verticalLayout&quot;&gt;
+    &lt;item&gt;
+     &lt;widget class=&quot;QTabWidget&quot; name=&quot;tabWidget&quot;&gt;
+      &lt;property name=&quot;currentIndex&quot;&gt;
+       &lt;number&gt;0&lt;/number&gt;
+      &lt;/property&gt;
+      &lt;widget class=&quot;QWidget&quot; name=&quot;tabEmployes&quot;&gt;
+       &lt;attribute name=&quot;title&quot;&gt;
+        &lt;string&gt;Gestion des Employés&lt;/string&gt;
+       &lt;/attribute&gt;
+       &lt;layout class=&quot;QHBoxLayout&quot; name=&quot;horizontalLayout&quot;&gt;
+        &lt;item&gt;
+         &lt;widget class=&quot;QGroupBox&quot; name=&quot;groupBox&quot;&gt;
+          &lt;property name=&quot;title&quot;&gt;
+           &lt;string&gt;Formulaire Employé&lt;/string&gt;
+          &lt;/property&gt;
+          &lt;layout class=&quot;QFormLayout&quot; name=&quot;formLayout&quot;&gt;
+           &lt;item row=&quot;0&quot; column=&quot;0&quot;&gt;
+            &lt;widget class=&quot;QLabel&quot; name=&quot;label&quot;&gt;
+             &lt;property name=&quot;text&quot;&gt;
+              &lt;string&gt;CIN:&lt;/string&gt;
+             &lt;/property&gt;
+            &lt;/widget&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;0&quot; column=&quot;1&quot;&gt;
+            &lt;widget class=&quot;QLineEdit&quot; name=&quot;txtCin&quot;/&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;1&quot; column=&quot;0&quot;&gt;
+            &lt;widget class=&quot;QLabel&quot; name=&quot;label_2&quot;&gt;
+             &lt;property name=&quot;text&quot;&gt;
+              &lt;string&gt;Nom:&lt;/string&gt;
+             &lt;/property&gt;
+            &lt;/widget&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;1&quot; column=&quot;1&quot;&gt;
+            &lt;widget class=&quot;QLineEdit&quot; name=&quot;txtNom&quot;/&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;2&quot; column=&quot;0&quot;&gt;
+            &lt;widget class=&quot;QLabel&quot; name=&quot;label_3&quot;&gt;
+             &lt;property name=&quot;text&quot;&gt;
+              &lt;string&gt;Prénom:&lt;/string&gt;
+             &lt;/property&gt;
+            &lt;/widget&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;2&quot; column=&quot;1&quot;&gt;
+            &lt;widget class=&quot;QLineEdit&quot; name=&quot;txtPrenom&quot;/&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;3&quot; column=&quot;0&quot;&gt;
+            &lt;widget class=&quot;QLabel&quot; name=&quot;label_4&quot;&gt;
+             &lt;property name=&quot;text&quot;&gt;
+              &lt;string&gt;Email:&lt;/string&gt;
+             &lt;/property&gt;
+            &lt;/widget&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;3&quot; column=&quot;1&quot;&gt;
+            &lt;widget class=&quot;QLineEdit&quot; name=&quot;txtEmail&quot;/&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;4&quot; column=&quot;0&quot;&gt;
+            &lt;widget class=&quot;QLabel&quot; name=&quot;label_5&quot;&gt;
+             &lt;property name=&quot;text&quot;&gt;
+              &lt;string&gt;Mot de passe:&lt;/string&gt;
+             &lt;/property&gt;
+            &lt;/widget&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;4&quot; column=&quot;1&quot;&gt;
+            &lt;widget class=&quot;QLineEdit&quot; name=&quot;txtMotDePasse&quot;/&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;5&quot; column=&quot;0&quot;&gt;
+            &lt;widget class=&quot;QLabel&quot; name=&quot;label_6&quot;&gt;
+             &lt;property name=&quot;text&quot;&gt;
+              &lt;string&gt;Téléphone:&lt;/string&gt;
+             &lt;/property&gt;
+            &lt;/widget&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;5&quot; column=&quot;1&quot;&gt;
+            &lt;widget class=&quot;QLineEdit&quot; name=&quot;txtTelephone&quot;/&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;6&quot; column=&quot;0&quot;&gt;
+            &lt;widget class=&quot;QLabel&quot; name=&quot;label_7&quot;&gt;
+             &lt;property name=&quot;text&quot;&gt;
+              &lt;string&gt;Poste:&lt;/string&gt;
+             &lt;/property&gt;
+            &lt;/widget&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;6&quot; column=&quot;1&quot;&gt;
+            &lt;widget class=&quot;QLineEdit&quot; name=&quot;txtPoste&quot;/&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;7&quot; column=&quot;0&quot;&gt;
+            &lt;widget class=&quot;QLabel&quot; name=&quot;label_8&quot;&gt;
+             &lt;property name=&quot;text&quot;&gt;
+              &lt;string&gt;Salaire:&lt;/string&gt;
+             &lt;/property&gt;
+            &lt;/widget&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;7&quot; column=&quot;1&quot;&gt;
+            &lt;widget class=&quot;QLineEdit&quot; name=&quot;txtSalaire&quot;/&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;8&quot; column=&quot;0&quot; colspan=&quot;2&quot;&gt;
+            &lt;layout class=&quot;QHBoxLayout&quot; name=&quot;horizontalLayout_2&quot;&gt;
+             &lt;item&gt;
+              &lt;widget class=&quot;QPushButton&quot; name=&quot;btnAjouterEmploye&quot;&gt;
+               &lt;property name=&quot;text&quot;&gt;
+                &lt;string&gt;Ajouter&lt;/string&gt;
+               &lt;/property&gt;
+              &lt;/widget&gt;
+             &lt;/item&gt;
+             &lt;item&gt;
+              &lt;widget class=&quot;QPushButton&quot; name=&quot;btnModifierEmploye&quot;&gt;
+               &lt;property name=&quot;text&quot;&gt;
+                &lt;string&gt;Modifier&lt;/string&gt;
+               &lt;/property&gt;
+              &lt;/widget&gt;
+             &lt;/item&gt;
+             &lt;item&gt;
+              &lt;widget class=&quot;QPushButton&quot; name=&quot;btnSupprimerEmploye&quot;&gt;
+               &lt;property name=&quot;text&quot;&gt;
+                &lt;string&gt;Supprimer&lt;/string&gt;
+               &lt;/property&gt;
+              &lt;/widget&gt;
+             &lt;/item&gt;
+            &lt;/layout&gt;
+           &lt;/item&gt;
+          &lt;/layout&gt;
+         &lt;/widget&gt;
+        &lt;/item&gt;
+        &lt;item&gt;
+         &lt;widget class=&quot;QGroupBox&quot; name=&quot;groupBox_2&quot;&gt;
+          &lt;property name=&quot;title&quot;&gt;
+           &lt;string&gt;Liste des Employés&lt;/string&gt;
+          &lt;/property&gt;
+          &lt;layout class=&quot;QVBoxLayout&quot; name=&quot;verticalLayout_2&quot;&gt;
+           &lt;item&gt;
+            &lt;layout class=&quot;QHBoxLayout&quot; name=&quot;horizontalLayout_3&quot;&gt;
+             &lt;item&gt;
+              &lt;widget class=&quot;QPushButton&quot; name=&quot;btnActualiserEmployes&quot;&gt;
+               &lt;property name=&quot;text&quot;&gt;
+                &lt;string&gt;Actualiser&lt;/string&gt;
+               &lt;/property&gt;
+              &lt;/widget&gt;
+             &lt;/item&gt;
+             &lt;item&gt;
+              &lt;widget class=&quot;QPushButton&quot; name=&quot;btnRechercherEmploye&quot;&gt;
+               &lt;property name=&quot;text&quot;&gt;
+                &lt;string&gt;Rechercher&lt;/string&gt;
+               &lt;/property&gt;
+              &lt;/widget&gt;
+             &lt;/item&gt;
+             &lt;item&gt;
+              &lt;widget class=&quot;QPushButton&quot; name=&quot;btnTriEmployes&quot;&gt;
+               &lt;property name=&quot;text&quot;&gt;
+                &lt;string&gt;Trier par Nom&lt;/string&gt;
+               &lt;/property&gt;
+              &lt;/widget&gt;
+             &lt;/item&gt;
+             &lt;item&gt;
+              &lt;widget class=&quot;QPushButton&quot; name=&quot;btnPDFEmployes&quot;&gt;
+               &lt;property name=&quot;text&quot;&gt;
+                &lt;string&gt;PDF&lt;/string&gt;
+               &lt;/property&gt;
+              &lt;/widget&gt;
+             &lt;/item&gt;
+             &lt;item&gt;
+              &lt;widget class=&quot;QPushButton&quot; name=&quot;btnStatistiques&quot;&gt;
+               &lt;property name=&quot;text&quot;&gt;
+                &lt;string&gt;Statistiques&lt;/string&gt;
+               &lt;/property&gt;
+              &lt;/widget&gt;
+             &lt;/item&gt;
+            &lt;/layout&gt;
+           &lt;/item&gt;
+           &lt;item&gt;
+            &lt;widget class=&quot;QTableView&quot; name=&quot;tableEmployes&quot;/&gt;
+           &lt;/item&gt;
+          &lt;/layout&gt;
+         &lt;/widget&gt;
+        &lt;/item&gt;
+       &lt;/layout&gt;
+      &lt;/widget&gt;
+      &lt;widget class=&quot;QWidget&quot; name=&quot;tabEquipements&quot;&gt;
+       &lt;attribute name=&quot;title&quot;&gt;
+        &lt;string&gt;Gestion des Équipements&lt;/string&gt;
+       &lt;/attribute&gt;
+       &lt;layout class=&quot;QHBoxLayout&quot; name=&quot;horizontalLayout_4&quot;&gt;
+        &lt;item&gt;
+         &lt;widget class=&quot;QGroupBox&quot; name=&quot;groupBox_3&quot;&gt;
+          &lt;property name=&quot;title&quot;&gt;
+           &lt;string&gt;Formulaire Équipement&lt;/string&gt;
+          &lt;/property&gt;
+          &lt;layout class=&quot;QFormLayout&quot; name=&quot;formLayout_2&quot;&gt;
+           &lt;item row=&quot;0&quot; column=&quot;0&quot;&gt;
+            &lt;widget class=&quot;QLabel&quot; name=&quot;label_9&quot;&gt;
+             &lt;property name=&quot;text&quot;&gt;
+              &lt;string&gt;ID:&lt;/string&gt;
+             &lt;/property&gt;
+            &lt;/widget&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;0&quot; column=&quot;1&quot;&gt;
+            &lt;widget class=&quot;QLineEdit&quot; name=&quot;txtIdEquipement&quot;/&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;1&quot; column=&quot;0&quot;&gt;
+            &lt;widget class=&quot;QLabel&quot; name=&quot;label_10&quot;&gt;
+             &lt;property name=&quot;text&quot;&gt;
+              &lt;string&gt;Nom:&lt;/string&gt;
+             &lt;/property&gt;
+            &lt;/widget&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;1&quot; column=&quot;1&quot;&gt;
+            &lt;widget class=&quot;QLineEdit&quot; name=&quot;txtNomEquipement&quot;/&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;2&quot; column=&quot;0&quot;&gt;
+            &lt;widget class=&quot;QLabel&quot; name=&quot;label_11&quot;&gt;
+             &lt;property name=&quot;text&quot;&gt;
+              &lt;string&gt;Type:&lt;/string&gt;
+             &lt;/property&gt;
+            &lt;/widget&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;2&quot; column=&quot;1&quot;&gt;
+            &lt;widget class=&quot;QLineEdit&quot; name=&quot;txtTypeEquipement&quot;/&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;3&quot; column=&quot;0&quot;&gt;
+            &lt;widget class=&quot;QLabel&quot; name=&quot;label_12&quot;&gt;
+             &lt;property name=&quot;text&quot;&gt;
+              &lt;string&gt;Zone:&lt;/string&gt;
+             &lt;/property&gt;
+            &lt;/widget&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;3&quot; column=&quot;1&quot;&gt;
+            &lt;widget class=&quot;QLineEdit&quot; name=&quot;txtZoneEquipement&quot;/&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;4&quot; column=&quot;0&quot;&gt;
+            &lt;widget class=&quot;QLabel&quot; name=&quot;label_13&quot;&gt;
+             &lt;property name=&quot;text&quot;&gt;
+              &lt;string&gt;État:&lt;/string&gt;
+             &lt;/property&gt;
+            &lt;/widget&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;4&quot; column=&quot;1&quot;&gt;
+            &lt;widget class=&quot;QLineEdit&quot; name=&quot;txtEtatEquipement&quot;/&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;5&quot; column=&quot;0&quot;&gt;
+            &lt;widget class=&quot;QLabel&quot; name=&quot;label_14&quot;&gt;
+             &lt;property name=&quot;text&quot;&gt;
+              &lt;string&gt;Consommation:&lt;/string&gt;
+             &lt;/property&gt;
+            &lt;/widget&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;5&quot; column=&quot;1&quot;&gt;
+            &lt;widget class=&quot;QLineEdit&quot; name=&quot;txtConsommation&quot;/&gt;
+           &lt;/item&gt;
+           &lt;item row=&quot;6&quot; column=&quot;0&quot; colspan=&quot;2&quot;&gt;
+            &lt;layout class=&quot;QHBoxLayout&quot; name=&quot;horizontalLayout_5&quot;&gt;
+             &lt;item&gt;
+              &lt;widget class=&quot;QPushButton&quot; name=&quot;btnAjouterEquipement&quot;&gt;
+               &lt;property name=&quot;text&quot;&gt;
+                &lt;string&gt;Ajouter&lt;/string&gt;
+               &lt;/property&gt;
+              &lt;/widget&gt;
+             &lt;/item&gt;
+             &lt;item&gt;
+              &lt;widget class=&quot;QPushButton&quot; name=&quot;btnModifierEquipement&quot;&gt;
+               &lt;property name=&quot;text&quot;&gt;
+                &lt;string&gt;Modifier&lt;/string&gt;
+               &lt;/property&gt;
+              &lt;/widget&gt;
+             &lt;/item&gt;
+             &lt;item&gt;
+              &lt;widget class=&quot;QPushButton&quot; name=&quot;btnSupprimerEquipement&quot;&gt;
+               &lt;property name=&quot;text&quot;&gt;
+                &lt;string&gt;Supprimer&lt;/string&gt;
+               &lt;/property&gt;
+              &lt;/widget&gt;
+             &lt;/item&gt;
+            &lt;/layout&gt;
+           &lt;/item&gt;
+          &lt;/layout&gt;
+         &lt;/widget&gt;
+        &lt;/item&gt;
+        &lt;item&gt;
+         &lt;widget class=&quot;QGroupBox&quot; name=&quot;groupBox_4&quot;&gt;
+          &lt;property name=&quot;title&quot;&gt;
+           &lt;string&gt;Liste des Équipements&lt;/string&gt;
+          &lt;/property&gt;
+          &lt;layout class=&quot;QVBoxLayout&quot; name=&quot;verticalLayout_3&quot;&gt;
+           &lt;item&gt;
+            &lt;layout class=&quot;QHBoxLayout&quot; name=&quot;horizontalLayout_6&quot;&gt;
+             &lt;item&gt;
+              &lt;widget class=&quot;QPushButton&quot; name=&quot;btnActualiserEquipements&quot;&gt;
+               &lt;property name=&quot;text&quot;&gt;
+                &lt;string&gt;Actualiser&lt;/string&gt;
+               &lt;/property&gt;
+              &lt;/widget&gt;
+             &lt;/item&gt;
+             &lt;item&gt;
+              &lt;widget class=&quot;QComboBox&quot; name=&quot;cbxTriEquipements&quot;/&gt;
+             &lt;/item&gt;
+             &lt;item&gt;
+              &lt;widget class=&quot;QPushButton&quot; name=&quot;btnPDFEquipements&quot;&gt;
+               &lt;property name=&quot;text&quot;&gt;
+                &lt;string&gt;PDF&lt;/string&gt;
+               &lt;/property&gt;
+              &lt;/widget&gt;
+             &lt;/item&gt;
+             &lt;item&gt;
+              &lt;spacer name=&quot;horizontalSpacer&quot;&gt;
+               &lt;property name=&quot;orientation&quot;&gt;
+                &lt;enum&gt;Qt::Horizontal&lt;/enum&gt;
+               &lt;/property&gt;
+               &lt;property name=&quot;sizeHint&quot; stdset=&quot;0&quot;&gt;
+                &lt;size&gt;
+                 &lt;width&gt;40&lt;/width&gt;
+                 &lt;height&gt;20&lt;/height&gt;
+                &lt;/size&gt;
+               &lt;/property&gt;
+              &lt;/spacer&gt;
+             &lt;/item&gt;
+            &lt;/layout&gt;
+           &lt;/item&gt;
+           &lt;item&gt;
+            &lt;widget class=&quot;QTableView&quot; name=&quot;tableEquipements&quot;/&gt;
+           &lt;/item&gt;
+          &lt;/layout&gt;
+         &lt;/widget&gt;
+        &lt;/item&gt;
+       &lt;/layout&gt;
+      &lt;/widget&gt;
+     &lt;/widget&gt;
+    &lt;/item&gt;
+   &lt;/layout&gt;
+  &lt;/widget&gt;
+  &lt;widget class=&quot;QMenuBar&quot; name=&quot;menubar&quot;&gt;
+   &lt;property name=&quot;geometry&quot;&gt;
+    &lt;rect&gt;
+     &lt;x&gt;0&lt;/x&gt;
+     &lt;y&gt;0&lt;/y&gt;
+     &lt;width&gt;1400&lt;/width&gt;
+     &lt;height&gt;24&lt;/height&gt;
+    &lt;/rect&gt;
+   &lt;/property&gt;
+  &lt;/widget&gt;
+  &lt;widget class=&quot;QStatusBar&quot; name=&quot;statusbar&quot;/&gt;
+ &lt;/widget&gt;
+ &lt;resources/&gt;
+ &lt;connections/&gt;
+&lt;/ui&gt;</string>
+    </property>
+    <property name="currentIndex">
+     <number>1</number>
+    </property>
+    <property name="tabBarAutoHide">
+     <bool>false</bool>
+    </property>
+    <widget class="QWidget" name="tab">
+     <attribute name="title">
+      <string>employee</string>
+     </attribute>
+     <widget class="QPushButton" name="refresh_2">
+      <property name="geometry">
+       <rect>
+        <x>350</x>
+        <y>20</y>
+        <width>151</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Recherche Par Cin</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_5">
+      <property name="geometry">
+       <rect>
+        <x>1010</x>
+        <y>270</y>
+        <width>101</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>PDF</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_3">
+      <property name="geometry">
+       <rect>
+        <x>1000</x>
+        <y>70</y>
+        <width>101</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Trie Par Nom</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="refresh">
+      <property name="geometry">
+       <rect>
+        <x>790</x>
+        <y>10</y>
+        <width>101</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>refresh</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_14">
+      <property name="geometry">
+       <rect>
+        <x>1110</x>
+        <y>960</y>
+        <width>41</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Stat</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="lineEdit_13">
+      <property name="geometry">
+       <rect>
+        <x>550</x>
+        <y>20</y>
+        <width>121</width>
+        <height>31</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="supprimer">
+      <property name="geometry">
+       <rect>
+        <x>1000</x>
+        <y>170</y>
+        <width>101</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Supprimer</string>
+      </property>
+     </widget>
+     <widget class="QFrame" name="frame">
+      <property name="geometry">
+       <rect>
+        <x>1140</x>
+        <y>960</y>
+        <width>261</width>
+        <height>191</height>
+       </rect>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Shadow::Raised</enum>
+      </property>
+     </widget>
+     <widget class="QTableView" name="tab_emp">
+      <property name="geometry">
+       <rect>
+        <x>320</x>
+        <y>60</y>
+        <width>601</width>
+        <height>391</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QTabWidget" name="tabWidget_2">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>20</y>
+        <width>311</width>
+        <height>461</height>
+       </rect>
+      </property>
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tab_3">
+       <attribute name="title">
+        <string>Ajouter</string>
+       </attribute>
+       <widget class="QLabel" name="label">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>30</y>
+          <width>51</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>CIN</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_2">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>70</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Nom</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_3">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>110</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Prénom</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_4">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>150</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Email</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_5">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>190</y>
+          <width>91</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Mot de passe</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_6">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>230</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>N Tel</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_cin">
+        <property name="geometry">
+         <rect>
+          <x>120</x>
+          <y>30</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_nom">
+        <property name="geometry">
+         <rect>
+          <x>120</x>
+          <y>70</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_prenom">
+        <property name="geometry">
+         <rect>
+          <x>120</x>
+          <y>110</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_email">
+        <property name="geometry">
+         <rect>
+          <x>120</x>
+          <y>150</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_motdepass">
+        <property name="geometry">
+         <rect>
+          <x>120</x>
+          <y>190</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_telephon">
+        <property name="geometry">
+         <rect>
+          <x>120</x>
+          <y>230</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="ajouter">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>350</y>
+          <width>90</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Ajouter</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="pushButton_7">
+        <property name="geometry">
+         <rect>
+          <x>200</x>
+          <y>350</y>
+          <width>90</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Annuler</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_15">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>270</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Poste</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_poste">
+        <property name="geometry">
+         <rect>
+          <x>120</x>
+          <y>270</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_16">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>310</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Salaire</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_salaire">
+        <property name="geometry">
+         <rect>
+          <x>120</x>
+          <y>320</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="tab_4">
+       <attribute name="title">
+        <string>Modifier</string>
+       </attribute>
+       <widget class="QLineEdit" name="lineEdit_cin2">
+        <property name="geometry">
+         <rect>
+          <x>130</x>
+          <y>30</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_7">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>70</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Nom</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_email2">
+        <property name="geometry">
+         <rect>
+          <x>130</x>
+          <y>150</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_8">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>230</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>N Tel</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_tel2">
+        <property name="geometry">
+         <rect>
+          <x>130</x>
+          <y>230</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_9">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>150</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Email</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_prenom2">
+        <property name="geometry">
+         <rect>
+          <x>130</x>
+          <y>110</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_motdepass2">
+        <property name="geometry">
+         <rect>
+          <x>130</x>
+          <y>190</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_nom2">
+        <property name="geometry">
+         <rect>
+          <x>130</x>
+          <y>70</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_10">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>190</y>
+          <width>91</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Mot de passe</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="modifier">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>370</y>
+          <width>90</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Modifier</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_11">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>30</y>
+          <width>51</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>CIN</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_12">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>110</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Prénom</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="pushButton_6">
+        <property name="geometry">
+         <rect>
+          <x>180</x>
+          <y>370</y>
+          <width>90</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Annuler</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_poste_2">
+        <property name="geometry">
+         <rect>
+          <x>130</x>
+          <y>270</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_17">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>310</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Salaire</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_18">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>270</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Poste</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_salaire_2">
+        <property name="geometry">
+         <rect>
+          <x>130</x>
+          <y>320</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="tab_5">
+       <attribute name="title">
+        <string>stat</string>
+       </attribute>
+       <widget class="QPushButton" name="refresh_3">
+        <property name="geometry">
+         <rect>
+          <x>70</x>
+          <y>360</y>
+          <width>141</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>afficher_stat</string>
+        </property>
+       </widget>
+       <widget class="QListView" name="listView">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>30</y>
+          <width>281</width>
+          <height>281</height>
+         </rect>
+        </property>
+       </widget>
+      </widget>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_2">
+     <attribute name="title">
+      <string>equipement</string>
+     </attribute>
+     <widget class="QLabel" name="label_13">
+      <property name="geometry">
+       <rect>
+        <x>1080</x>
+        <y>140</y>
+        <width>81</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Recherche</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_4">
+      <property name="geometry">
+       <rect>
+        <x>940</x>
+        <y>30</y>
+        <width>90</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Suprimer</string>
+      </property>
+     </widget>
+     <widget class="QComboBox" name="comboBox_2">
+      <property name="geometry">
+       <rect>
+        <x>1170</x>
+        <y>140</y>
+        <width>76</width>
+        <height>26</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton_12">
+      <property name="geometry">
+       <rect>
+        <x>830</x>
+        <y>30</y>
+        <width>90</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Afficher</string>
+      </property>
+     </widget>
+     <widget class="QTabWidget" name="tabWidget_3">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>40</y>
+        <width>311</width>
+        <height>401</height>
+       </rect>
+      </property>
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tab_8">
+       <attribute name="title">
+        <string>Ajouter</string>
+       </attribute>
+       <widget class="QLabel" name="label_32">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>30</y>
+          <width>51</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>ID</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_33">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>70</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Nom</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_34">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>110</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Type</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_35">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>150</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Zone</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_36">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>190</y>
+          <width>91</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Etat</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_37">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>230</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Date</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_30">
+        <property name="geometry">
+         <rect>
+          <x>140</x>
+          <y>30</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_31">
+        <property name="geometry">
+         <rect>
+          <x>140</x>
+          <y>70</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_32">
+        <property name="geometry">
+         <rect>
+          <x>140</x>
+          <y>110</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_33">
+        <property name="geometry">
+         <rect>
+          <x>140</x>
+          <y>150</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_34">
+        <property name="geometry">
+         <rect>
+          <x>140</x>
+          <y>190</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_35">
+        <property name="geometry">
+         <rect>
+          <x>140</x>
+          <y>230</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="pushButton_13">
+        <property name="geometry">
+         <rect>
+          <x>30</x>
+          <y>320</y>
+          <width>90</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Ajouter</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="pushButton_14">
+        <property name="geometry">
+         <rect>
+          <x>160</x>
+          <y>320</y>
+          <width>90</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Annuler</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_38">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>270</y>
+          <width>101</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>consommation</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_36">
+        <property name="geometry">
+         <rect>
+          <x>140</x>
+          <y>270</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="tab_9">
+       <attribute name="title">
+        <string>Modifier</string>
+       </attribute>
+       <widget class="QLineEdit" name="lineEdit_37">
+        <property name="geometry">
+         <rect>
+          <x>130</x>
+          <y>30</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_39">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>70</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Nom</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_38">
+        <property name="geometry">
+         <rect>
+          <x>130</x>
+          <y>150</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_40">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>230</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>N Tel</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_39">
+        <property name="geometry">
+         <rect>
+          <x>130</x>
+          <y>230</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_41">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>150</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Email</string>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_40">
+        <property name="geometry">
+         <rect>
+          <x>130</x>
+          <y>110</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_41">
+        <property name="geometry">
+         <rect>
+          <x>130</x>
+          <y>190</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLineEdit" name="lineEdit_42">
+        <property name="geometry">
+         <rect>
+          <x>130</x>
+          <y>70</y>
+          <width>131</width>
+          <height>28</height>
+         </rect>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_42">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>190</y>
+          <width>91</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Mot de passe</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="pushButton_15">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>310</y>
+          <width>90</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Modifier</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_43">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>30</y>
+          <width>51</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>ID</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_44">
+        <property name="geometry">
+         <rect>
+          <x>20</x>
+          <y>110</y>
+          <width>63</width>
+          <height>20</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Prénom</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="pushButton_16">
+        <property name="geometry">
+         <rect>
+          <x>180</x>
+          <y>310</y>
+          <width>90</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Annuler</string>
+        </property>
+       </widget>
+      </widget>
+     </widget>
+     <widget class="QTableView" name="tableView">
+      <property name="geometry">
+       <rect>
+        <x>370</x>
+        <y>70</y>
+        <width>691</width>
+        <height>371</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QComboBox" name="comboBox">
+      <property name="geometry">
+       <rect>
+        <x>1170</x>
+        <y>100</y>
+        <width>76</width>
+        <height>26</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_45">
+      <property name="geometry">
+       <rect>
+        <x>1080</x>
+        <y>100</y>
+        <width>51</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Tri</string>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1519</width>
+     <height>24</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
