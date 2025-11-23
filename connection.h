@@ -1,0 +1,16 @@
+#ifndef CONNECTION_H
+#define CONNECTION_H
+
+#include <QSqlDatabase>
+#include <QSqlError>
+#include <QMessageBox>
+
+class Connection
+{
+public:
+    Connection();
+    bool createconnect();
+    static void closeConnection();
+};
+
+#endif // CONNECTION_H
